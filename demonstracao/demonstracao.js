@@ -64,7 +64,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     // ---------- Etiqueta e troca de versões ----------
     var outra = versao === '1' ? '2' : '1';
-    var destino = base + 'versao-' + outra + '/index.html';
+    var destino = base + 'versao-' + outra + (en ? '/en' : '') + '/index.html';
     var barra = document.createElement('div');
     barra.className = 'demo-barra';
     var item = function (v) {

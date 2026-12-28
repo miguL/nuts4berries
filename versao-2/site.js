@@ -61,31 +61,31 @@ form.addEventListener('submit', (e) => {
   $('#estado').textContent = TXT.enviado;
 });
 
-// ---------- Calendário em forma de laranja ----------
-const NOMES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+// ---------- Calendário em cuvetes ----------
+const NOMES = Object.keys(MESES);
+const CAL = EN
+  ? { framboesa: 'raspberries', amora: 'blackberries', e: ' and ', em: 'In ', ha: ' we have ', nada: ' the plants are resting', gente: ', and we need people for the harvest.', vazio: 'no fruit' }
+  : { framboesa: 'framboesas', amora: 'amoras', e: ' e ', em: 'Em ', ha: ' há ', nada: ' as plantas descansam', gente: ', e precisamos de gente para a colheita.', vazio: 'sem fruta' };
 // Valores de reserva, usados enquanto a folha Google não responde
 let epocas = { framboesa: [2, 11], amora: [3, 9], recrutamento: null };
 let escolhido = new Date().getMonth();
 const dentro = (m, e) => !!e && (e[0] <= e[1] ? m >= e[0] && m <= e[1] : m >= e[0] || m <= e[1]);
+const frutaEm = (m) => ['framboesa', 'amora'].filter((f) => dentro(m, epocas[f]));
+const emTexto = (frutas) => frutas.map((f) => CAL[f]).join(CAL.e);
 function desenharCalendario() {
   $$('.mes').forEach((g) => {
-    const m = +g.dataset.mes, f = dentro(m, epocas.framboesa), a = dentro(m, epocas.amora);
-    g.classList.toggle('tem-framboesa', f);
-    g.classList.toggle('tem-amora', a);
+    const m = +g.dataset.mes, frutas = frutaEm(m);
+    g.classList.toggle('tem-framboesa', frutas.includes('framboesa'));
+    g.classList.toggle('tem-amora', frutas.includes('amora'));
     g.classList.toggle('escolhido', m === escolhido);
     g.setAttribute('aria-pressed', m === escolhido);
-    g.setAttribute('aria-label', NOMES[m] + ': ' + ([f && 'framboesas', a && 'amoras'].filter(Boolean).join(' e ') || 'sem fruta'));
+    g.setAttribute('aria-label', mes(NOMES[m]) + ': ' + (emTexto(frutas) || CAL.vazio));
   });
-  const f = dentro(escolhido, epocas.framboesa), a = dentro(escolhido, epocas.amora);
-  const fruta = [f && 'framboesas', a && 'amoras'].filter(Boolean).join(' e ');
-  $('#resposta').textContent = 'Em ' + NOMES[escolhido] + (fruta ? ' há ' + fruta : ' as plantas descansam')
-    + (dentro(escolhido, epocas.recrutamento) ? ', e precisamos de gente para a colheita.' : '.');
+  const fruta = emTexto(frutaEm(escolhido));
+  $('#resposta').textContent = CAL.em + mes(NOMES[escolhido]) + (fruta ? CAL.ha + fruta : CAL.nada)
+    + (dentro(escolhido, epocas.recrutamento) ? CAL.gente : '.');
 }
-$$('.mes').forEach((g) => {
-  const escolher = () => { escolhido = +g.dataset.mes; desenharCalendario(); };
-  g.addEventListener('click', escolher);
-  g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); escolher(); } });
-});
+$$('.mes').forEach((g) => g.addEventListener('click', () => { escolhido = +g.dataset.mes; desenharCalendario(); }));
 desenharCalendario();
 
 // ---------- Dados da folha Google ----------

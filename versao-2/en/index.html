@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuts 4 Berries: raspberries and blackberries from the Algarve</title>
+  <meta name="description" content="A family business growing raspberries and blackberries in Patacão, Faro. The same land for five generations.">
+  <link rel="icon" href="../imagens/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../estilos.css">
+  <link rel="stylesheet" href="../../demonstracao/demonstracao.css">
+</head>
+<body>
+  <script src="../../demonstracao/demonstracao.js" data-versao="2"></script>
+  <header class="topo">
+    <a class="marca" href="#inicio"><img src="../imagens/bago-framboesa.webp" alt="" width="34" height="47">Nuts 4 Berries</a>
+    <a class="idioma" href="../index.html" lang="pt-PT" hreflang="pt-PT" aria-label="Versão portuguesa">PT</a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="#fruta">Fruit</a>
+      <a href="#terra">The land</a>
+      <a href="#trabalho">Work with us</a>
+      <a href="#contactos">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="abertura" id="inicio">
+      <div class="abertura-texto">
+        <h1>Raspberries and blackberries from the Algarve</h1>
+        <p>We are a family business growing in Patacão, Faro. Our fruit reaches the market through Madre Fruta.</p>
+        <a class="botao" href="#contactos" data-motivo="comprar">Buy fruit</a>
+      </div>
+      <img class="abertura-fruta" src="../imagens/framboesa-apertada.webp" alt="Two fingers squeezing a ripe raspberry, printed in two colours" width="1500" height="2250">
+    </section>
+
+    <section class="fruta" id="fruta">
+      <div class="fruta-texto">
+        <h2>When there’s fruit</h2>
+        <p>Twelve months, twelve punnets. Pick a month to see what we’re harvesting.</p>
+        <p class="resposta" id="resposta" aria-live="polite"></p>
+        <!-- Valores de reserva: a folha Google substitui-os (ver site.js) -->
+        <ul class="epocas">
+          <li><img src="../imagens/bago-framboesa.webp" alt="" width="44" height="61"><div><strong>Raspberries <span data-folha="framboesa_variedades">Adelita</span></strong><span data-folha="framboesa_periodo">March to December</span></div></li>
+          <li><img src="../imagens/bago-amora.webp" alt="" width="44" height="61"><div><strong>Blackberries <span data-folha="amora_variedades">Tupy</span></strong><span data-folha="amora_periodo">April to October</span></div></li>
+        </ul>
+      </div>
+      <div class="cuvetes" role="group" aria-label="Fruit calendar, month by month">
+        <button class="mes" type="button" data-mes="0"><i></i><span>Jan</span></button>
+        <button class="mes" type="button" data-mes="1"><i></i><span>Feb</span></button>
+        <button class="mes" type="button" data-mes="2"><i></i><span>Mar</span></button>
+        <button class="mes" type="button" data-mes="3"><i></i><span>Apr</span></button>
+        <button class="mes" type="button" data-mes="4"><i></i><span>May</span></button>
+        <button class="mes" type="button" data-mes="5"><i></i><span>Jun</span></button>
+        <button class="mes" type="button" data-mes="6"><i></i><span>Jul</span></button>
+        <button class="mes" type="button" data-mes="7"><i></i><span>Aug</span></button>
+        <button class="mes" type="button" data-mes="8"><i></i><span>Sep</span></button>
+        <button class="mes" type="button" data-mes="9"><i></i><span>Oct</span></button>
+        <button class="mes" type="button" data-mes="10"><i></i><span>Nov</span></button>
+        <button class="mes" type="button" data-mes="11"><i></i><span>Dec</span></button>
+      </div>
+    </section>
+
+    <section class="revenda">
+      <img src="../imagens/caixas-cheias.webp" alt="Crates full of freshly picked raspberries, printed in three colours" loading="lazy" width="1300" height="1318">
+      <div>
+        <h2>Buying to resell?</h2>
+        <p>Tell us how much you need and when. We’ll reply with what we have available.</p>
+        <a class="botao" href="#contactos" data-motivo="comprar">Ask what’s available</a>
+      </div>
+    </section>
+
+    <section class="terra" id="terra">
+      <div class="superficie">
+        <div class="superficie-texto">
+          <h2>Five generations on the same land</h2>
+          <p>One for each finger. Under the raspberries there’s an orange grove, and under the grove there’s the vegetable plot that fed the family. Let’s dig.</p>
+        </div>
+        <img class="mao" src="../imagens/mao-cinco.webp" alt="A child’s hand with a raspberry on each finger" loading="lazy" width="1300" height="1332">
+      </div>
+      <div class="plantas" aria-hidden="true">
+        <img src="../imagens/ramo-framboesa.webp" alt="" loading="lazy" width="900" height="1129"><img src="../imagens/ramo-amora.webp" alt="" loading="lazy" width="900" height="1025"><img src="../imagens/ramo-framboesa.webp" alt="" loading="lazy" width="900" height="1129"><img src="../imagens/ramo-amora.webp" alt="" loading="lazy" width="900" height="1025"><img src="../imagens/ramo-framboesa.webp" alt="" loading="lazy" width="900" height="1129"><img src="../imagens/ramo-amora.webp" alt="" loading="lazy" width="900" height="1025">
+      </div>
+      <div class="subsolo">
+      <svg class="raiz" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path style="stroke-width:11px" d="M54.0 0.00Q58.9 2.27 59.3 3.41Q59.6 4.55 58.2 5.68Q56.8 6.82 56.4 7.95Q56.1 9.09 57.4 10.23Q58.7 11.36 59.4 12.50Q60.0 13.64 61.0 14.77Q61.9 15.91 60.2 17.05Q58.6 18.18 56.6 19.32Q54.6 20.45 50.3 21.59Q45.9 22.73 43.2 23.86"/><path style="stroke-width:8px" d="M45.9 22.73Q40.4 25.00 39.0 26.14Q37.7 27.27 38.7 28.41Q39.7 29.55 41.5 30.68Q43.3 31.82 44.2 32.95Q45.1 34.09 43.5 35.23Q41.8 36.36 41.0 37.50Q40.1 38.64 40.6 39.77Q41.1 40.91 44.3 42.05Q47.5 43.18 50.3 44.32Q53.0 45.45 57.6 46.59Q62.1 47.73 62.2 48.86"/><path style="stroke-width:6px" d="M62.1 47.73Q62.3 50.00 62.5 51.14Q62.7 52.27 60.8 53.41Q58.9 54.55 57.0 55.68Q55.1 56.82 55.3 57.95Q55.6 59.09 55.6 60.23Q55.6 61.36 55.5 62.50Q55.3 63.64 54.0 64.77Q52.6 65.91 49.1 67.05Q45.6 68.18 42.7 69.32Q39.8 70.45 37.5 71.59"/><path style="stroke-width:3.5px" d="M39.8 70.45Q35.2 72.73 35.7 73.86Q36.3 75.00 38.9 76.14Q41.6 77.27 43.8 78.41Q45.9 79.55 47.2 80.68Q48.5 81.82 48.7 82.95Q48.8 84.09 48.4 85.23Q48.0 86.36 48.5 87.50Q49.0 88.64 50.9 89.77Q52.8 90.91 56.4 92.05Q60.1 93.18 62.9 94.32Q65.8 95.45 66.1 96.59Q66.4 97.73 64.5 98.86"/><path class="fina" d="M56.8 6.82Q61.5 7.09 63.2 7.33Q65.0 7.57 66.6 7.74Q68.3 7.92 71.0 8.56Q73.8 9.20 74.2 9.49Q74.5 9.79 76.7 10.56Q78.9 11.32 79.1 11.99M60.0 13.64Q53.5 13.61 51.2 13.92Q48.9 14.24 48.2 14.60Q47.5 14.96 45.2 15.40Q42.8 15.83 41.0 16.26Q39.3 16.68 38.0 17.07Q36.8 17.47 35.5 18.27M54.6 20.45Q58.5 20.49 60.0 20.67Q61.4 20.86 62.8 21.12Q64.2 21.39 64.7 21.54Q65.2 21.70 65.8 21.88Q66.5 22.06 67.4 22.52Q68.3 22.99 69.6 23.30M37.7 27.27Q30.9 27.31 29.3 27.53Q27.8 27.76 25.3 28.14Q22.9 28.52 22.2 28.87Q21.5 29.21 20.3 29.58Q19.1 29.95 17.6 30.41Q16.1 30.87 14.1 31.42M45.1 34.09Q50.0 34.05 52.6 34.37Q55.1 34.68 57.0 34.88Q58.9 35.08 60.3 35.26Q61.7 35.45 63.1 35.77Q64.5 36.10 66.0 36.29Q67.5 36.48 69.1 37.02M41.1 40.91Q36.5 41.22 33.3 41.38Q30.0 41.54 29.5 41.83Q29.0 42.12 27.0 42.29Q25.0 42.46 23.2 42.89Q21.4 43.32 20.1 43.63Q18.8 43.94 17.8 44.51M62.1 47.73Q64.2 47.86 65.4 48.05Q66.6 48.24 67.9 48.57Q69.3 48.89 71.0 49.05Q72.7 49.20 73.7 49.68Q74.7 50.15 74.6 50.67Q74.6 51.18 75.0 51.54M58.9 54.55Q53.8 54.87 51.9 54.98Q49.9 55.08 48.1 55.37Q46.4 55.65 46.2 55.72Q46.1 55.79 44.5 56.16Q42.8 56.52 40.4 56.87Q38.0 57.21 37.9 57.69M55.6 61.36Q59.4 61.42 61.6 61.68Q63.8 61.94 65.1 62.03Q66.5 62.11 68.6 62.46Q70.6 62.82 71.6 63.16Q72.6 63.50 73.4 63.72Q74.1 63.95 74.7 64.45M45.6 68.18Q41.4 68.43 38.9 68.81Q36.3 69.20 34.0 69.44Q31.7 69.68 30.9 70.23Q30.2 70.79 28.8 71.26Q27.5 71.74 26.0 72.42Q24.5 73.11 23.0 73.87M36.3 75.00Q40.2 75.04 41.7 75.39Q43.3 75.74 44.3 75.97Q45.2 76.19 46.6 76.71Q48.0 77.22 48.4 77.71Q48.9 78.19 49.9 78.81Q51.0 79.43 52.2 80.05M48.5 81.82Q44.3 82.14 44.0 82.18Q43.7 82.22 41.6 82.67Q39.4 83.11 39.1 83.39Q38.7 83.68 37.8 84.12Q36.8 84.56 36.3 85.07Q35.9 85.59 34.4 86.18M49.0 88.64Q56.0 89.07 57.6 89.18Q59.3 89.29 61.8 89.58Q64.2 89.87 65.8 90.34Q67.5 90.80 68.9 91.44Q70.3 92.07 72.0 92.58Q73.8 93.09 75.1 93.98M59.6 4.55Q57.2 4.76 57.7 4.68Q58.2 4.60 56.8 4.87Q55.4 5.14 55.9 5.44Q56.3 5.73 54.4 5.76Q52.4 5.79 52.6 6.21Q52.8 6.64 53.0 6.87M60.0 13.64Q64.4 13.80 64.4 13.94Q64.5 14.08 66.2 14.29Q67.8 14.50 67.8 14.47Q67.8 14.45 68.9 14.75Q70.0 15.06 70.8 15.29Q71.6 15.52 72.7 15.92M45.9 22.73Q44.1 22.59 43.9 22.70Q43.6 22.81 43.1 22.87Q42.5 22.93 41.1 23.22Q39.8 23.50 39.4 23.57Q39.1 23.63 39.2 23.73Q39.3 23.83 38.7 24.11M43.3 31.82Q44.7 31.96 45.6 32.01Q46.6 32.07 47.6 32.27Q48.5 32.48 49.2 32.49Q49.8 32.50 50.3 32.78Q50.8 33.06 51.7 33.19Q52.6 33.32 52.5 33.65M41.1 40.91Q39.3 40.92 38.9 40.99Q38.5 41.07 36.9 41.25Q35.2 41.44 35.2 41.68Q35.2 41.92 35.2 41.96Q35.2 41.99 33.9 42.25Q32.6 42.52 32.2 42.73M62.3 50.00Q65.8 50.25 66.4 50.39Q66.9 50.53 66.8 50.70Q66.7 50.88 67.2 50.88Q67.8 50.88 68.8 51.14Q69.9 51.40 70.1 51.80Q70.3 52.20 70.6 52.47M55.6 59.09Q52.0 59.20 51.9 59.24Q51.8 59.27 50.9 59.49Q50.0 59.71 49.5 59.98Q48.9 60.25 48.6 60.48Q48.4 60.72 47.6 61.05Q46.9 61.39 46.4 61.60M45.6 68.18Q49.4 68.08 49.9 68.20Q50.3 68.33 51.2 68.59Q52.2 68.84 52.9 68.94Q53.7 69.03 54.9 69.14Q56.0 69.24 56.8 69.51Q57.5 69.78 57.6 69.94M41.6 77.27Q40.1 77.21 39.9 77.26Q39.7 77.31 39.0 77.60Q38.3 77.88 37.9 78.02Q37.5 78.16 37.3 78.29Q37.1 78.43 35.4 78.52Q33.7 78.62 33.7 78.80M48.0 86.36Q49.9 86.29 50.6 86.54Q51.4 86.79 53.4 86.78Q55.4 86.77 55.1 86.98Q54.8 87.19 56.9 87.40Q59.0 87.61 59.0 88.08Q59.0 88.55 59.0 88.80"/></svg>
+      <ol>
+      <li class="camada camada-estufa">
+        <img src="../imagens/terra-estufa.webp" alt="Engraving of the greenhouse, with raspberries on both sides" loading="lazy" width="1000" height="1000">
+        <div><h3>Raspberries and blackberries</h3><p>Two hectares of fruit since 2016. We kept a few orange trees, so we don’t forget.</p></div>
+      </li>
+      <li class="camada camada-abandono">
+        <img src="../imagens/terra-abandono.webp" alt="Engraving of the land with dead trees and tall scrub" loading="lazy" width="1000" height="1000">
+        <div><h3>Overgrown</h3><p>Before that, the grove was no longer tended and scrub took over the land.</p></div>
+      </li>
+      <li class="camada camada-laranjal">
+        <img src="../imagens/terra-laranjal.webp" alt="Engraving of an orange grove full of fruit" loading="lazy" width="1000" height="1000">
+        <div><h3>An Algarve orange grove</h3><p>For years it was orange trees, as on so much of the land around Faro.</p></div>
+      </li>
+      <li class="camada camada-horta">
+        <img src="../imagens/terra-horta.webp" alt="Engraving of a vegetable plot with a whitewashed house behind it" loading="lazy" width="1000" height="1000">
+        <div><h3>Food for the family</h3><p>Right at the bottom is the vegetable plot. For generations, it kept the family fed.</p></div>
+      </li>
+      </ol>
+      </div>
+    </section>
+
+    <section class="amendoal">
+      <div>
+        <h2>And now, almond trees</h2>
+        <p>In Santa Bárbara de Nexe, more of the family’s land has come back to life. The almond orchard is still growing.</p>
+      </div>
+      <img src="../imagens/ramo-amendoa.webp" alt="Illustration of an almond branch in bloom" loading="lazy" width="900" height="1030">
+    </section>
+
+    <section class="trabalho" id="trabalho">
+      <img src="../imagens/mao-amora.webp" alt="A hand picking a ripe blackberry, printed in several colours" loading="lazy" width="1188" height="1786">
+      <div>
+        <h2 id="trabalho-titulo">We’re looking for people for the harvest</h2>
+        <p>None of this happens without our team. We treat the people who work with us well, and good work is recognised and rewarded.</p>
+        <p class="quando" hidden>In Patacão, Faro. <span data-folha="recrutamento_periodo"></span>.</p>
+        <a class="botao" id="trabalho-botao" href="#contactos" data-motivo="trabalhar">Apply</a>
+      </div>
+    </section>
+    <!-- Galeria: preenchida pelo galeria.js; sem fotos, fica escondida -->
+    <section class="galeria" id="galeria" hidden>
+      <div class="galeria-topo"><h2>Around the farm</h2></div>
+    </section>
+  </main>
+
+  <footer class="contactos" id="contactos">
+    <div class="contactos-texto">
+      <h2>Get in touch</h2>
+      <a class="numero" href="tel:+351916359892">+351 916 359 892</a>
+      <p>You can call, <a href="https://wa.me/351916359892" target="_blank" rel="noopener">send a WhatsApp message</a> or leave your details here.</p>
+      <img class="maos" src="../imagens/maos-amoras.webp" alt="Two hands full of blackberries" loading="lazy" width="1400" height="982">
+    </div>
+    <form id="formulario">
+      <fieldset>
+        <legend>What are you looking for?</legend>
+        <label><input type="radio" name="motivo" value="comprar" checked><span>Buy fruit</span></label>
+        <label><input type="radio" name="motivo" value="trabalhar"><span>Work on the harvest</span></label>
+      </fieldset>
+      <label>Name<input type="text" name="nome" autocomplete="name" required></label>
+      <label>Phone<input type="tel" name="telefone" autocomplete="tel" required></label>
+      <label><span id="rotulo-mensagem">Which fruit, and how much? (optional)</span><textarea name="mensagem" rows="3"></textarea></label>
+      <button class="botao" type="submit">Send by WhatsApp</button>
+      <p role="status" id="estado">Opens WhatsApp with the message ready to send.</p>
+    </form>
+    <p class="legal">© 2026 Nuts 4 Berries, Lda. Patacão, Faro. <a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">Complaints book</a></p>
+  </footer>
+  <script src="../site.js"></script>
+  <script src="../galeria.js"></script>
+  <script src="../movimento.js"></script>
+</body>
+</html>

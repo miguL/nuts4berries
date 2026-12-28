@@ -63,9 +63,11 @@ a { color: inherit; }
 .abertura-texto .abertura-origem { font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #3E6B3F; }
 .abertura-foto { position: relative; }
 .abertura-foto > img { width: 100%; height: 480px; object-fit: cover; border-radius: 160px 28px 28px 28px; }
-.selo { position: absolute; left: -28px; bottom: -28px; width: 132px; height: 132px; display: grid; place-items: center; border-radius: 50%; background: var(--fundo); }
+.selo { contain: layout paint; position: absolute; left: -28px; bottom: -28px; width: 132px; height: 132px; display: grid; place-items: center; border-radius: 50%; background: var(--fundo); }
 .selo > * { grid-area: 1 / 1; }
-.selo svg { width: 124px; height: 124px; }
+.selo svg { width: 124px; height: 124px; will-change: transform; }
+@media (prefers-reduced-motion: no-preference) { .selo svg { animation: rodar 40s linear infinite; } }
+@keyframes rodar { to { transform: rotate(360deg); } }
 .selo text { fill: var(--tinta); font: 600 10px Figtree, sans-serif; }
 
 /* História */

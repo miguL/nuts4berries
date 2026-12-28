@@ -24,6 +24,12 @@ a { color: inherit; text-underline-offset: 4px; }
 .menu a { font-weight: 600; text-decoration: none; padding-block: 8px; }
 .menu a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
 .menu-botao { display: none; }
+.idioma { margin-left: auto; min-width: 46px; min-height: 46px; display: grid; place-items: center; border: 2px solid var(--tinta); border-radius: 3px 6px 2px 7px; font-weight: 600; font-size: 17px; text-decoration: none; }
+.idioma:hover { background: var(--tinta); color: var(--papel); }
+.menu { order: -1; }
+.marca { order: -2; }
+html:lang(en) h1 { font-size: clamp(50px, 6.2vw, 106px); }
+html:lang(en) .numero { font-size: clamp(38px, 4.3vw, 68px); }
 
 /* Abertura: os dedos entram pelas margens da página */
 .abertura { position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); min-height: min(calc(100vh - 92px), 860px); background: linear-gradient(90deg, var(--malva) 50%, var(--papel) 50%); overflow: hidden; }
@@ -124,7 +130,7 @@ form .botao { justify-self: start; }
   .topo { gap: 14px; padding-block: 14px; }
   .marca { font-size: 26px; }
   .marca img { width: 28px; height: auto; }
-  .menu-botao { display: block; margin-left: auto; min-height: 46px; padding: 0 18px; border: 0; border-radius: 3px 6px 2px 7px; background: var(--tinta); color: var(--papel); font: 600 17px Familjen, sans-serif; }
+  .menu-botao { display: block; min-height: 46px; padding: 0 18px; border: 0; border-radius: 3px 6px 2px 7px; background: var(--tinta); color: var(--papel); font: 600 17px Familjen, sans-serif; }
   .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; margin: 0; padding: 8px var(--margem) 22px; flex-direction: column; gap: 0; background: var(--papel); font-size: 22px; }
   .menu.aberto { display: flex; }
   .menu a { padding-block: 12px; }
