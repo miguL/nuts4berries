@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuts 4 Berries: raspberries and blackberries from the Algarve</title>
+  <meta name="description" content="A family farm growing raspberries and blackberries in Patacão, Faro. The same land for five generations.">
+  <!-- AO PUBLICAR: acrescentar aqui, com o domínio final, os links rel="alternate" hreflang="pt-PT" e "en" (ver LEIA-ME.md) -->
+  <link rel="icon" href="../imagens/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../estilos.css">
+  <link rel="stylesheet" href="../../demonstracao/demonstracao.css">
+</head>
+<body>
+  <script src="../../demonstracao/demonstracao.js" data-versao="1"></script>
+
+  <header class="topo">
+    <div class="largura topo-linha">
+      <a class="marca" href="#inicio"><img src="../imagens/logo.svg" alt="" width="38" height="42"><span>Nuts 4 Berries<small>Berries · Faro</small></span></a>
+      <a class="idioma" href="../index.html" lang="pt-PT" hreflang="pt-PT" aria-label="Versão portuguesa">PT</a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav class="menu" id="menu" aria-label="Main">
+        <a href="#inicio" aria-current="true">Home</a>
+        <a href="#sobre">About us</a>
+        <a href="#producao">What we grow</a>
+        <a href="#trabalho">Work with us</a>
+        <a href="#contactos">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="abertura largura" id="inicio">
+      <div class="abertura-texto">
+        <p class="abertura-origem">Algarve growers</p>
+        <h1>Raspberries and blackberries from the Algarve, from the people who <em>grow</em> them.</h1>
+        <p>We have been growing in Patacão, Faro, for ten years. We are a family business, and we supply Madre Fruta with fresh fruit throughout the season.</p>
+        <div class="botoes">
+          <a class="botao botao-framboesa" href="#contactos">Get in touch</a>
+          <a class="botao botao-contorno" href="#trabalho">Work with us</a>
+        </div>
+      </div>
+      <div class="abertura-foto">
+        <img src="../imagens/estufa.jpg" alt="Greenhouse aisle with raspberries on both sides" width="720" height="540">
+        <div class="selo" aria-hidden="true">
+          <svg viewBox="0 0 124 124"><defs><path id="anel" d="M62,62 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#anel" textLength="285" lengthAdjust="spacing">PATACÃO · FARO · ALGARVE · SINCE 2016 ·</textPath></text></svg>
+          <img src="../imagens/logo.svg" alt="" width="40" height="44">
+        </div>
+      </div>
+    </section>
+
+    <section class="largura" id="sobre" data-foto-final="../imagens/historia-hoje.jpg">
+      <div class="lado-a-lado">
+        <h2>The same land for five generations</h2>
+        <p>In Santa Bárbara de Nexe, more of the family’s land has come back to life with a new almond orchard.</p>
+      </div>
+      <ol class="historia">
+        <li>
+          <img src="../imagens/historia-horta.webp" alt="Engraving of a vegetable plot with a whitewashed house behind it" loading="lazy">
+          <h3>Food for the family</h3>
+          <p>For generations, this land in Patacão kept the family fed.</p>
+        </li>
+        <li>
+          <img src="../imagens/historia-laranjal.webp" alt="Engraving of an orange grove heavy with fruit" loading="lazy">
+          <h3>An Algarve orange grove</h3>
+          <p>Then it filled with orange trees, like so much of the land around Faro.</p>
+        </li>
+        <li>
+          <img src="../imagens/historia-abandono.webp" alt="Engraving of the same land with bare trees and tall weeds" loading="lazy">
+          <h3>Left to grow wild</h3>
+          <p>The grove was no longer tended and the scrub took over.</p>
+        </li>
+        <li>
+          <img src="../imagens/historia-estufa.webp" alt="Engraving of today’s greenhouse with raspberries on both sides" loading="lazy">
+          <h3>Raspberries and blackberries</h3>
+          <p>Since 2016 it has been two hectares of fruit. We kept a few orange trees, so we don’t forget.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="producao largura" id="producao">
+      <h2>What we grow</h2>
+      <!-- Os campos com data-folha são preenchidos pela folha Google (ver site.js). Sem valor, a linha não aparece. -->
+      <div class="caixa">
+        <article class="rotulo rotulo-framboesa">
+          <p class="rotulo-marca"><img src="../imagens/logo.svg" alt="" width="20" height="22">Nuts 4 Berries</p>
+          <img class="rotulo-planta" src="../imagens/pacote-framboesa.webp" alt="Illustration of a raspberry plant with fruit" loading="lazy">
+          <div class="rotulo-nome">
+            <h3>Raspberries</h3>
+            <p class="rotulo-variedade" hidden><span class="so-leitor">Variety: </span><span data-folha="framboesa_variedades"></span></p>
+            <p class="rotulo-origem">Patacão, Faro</p>
+          </div>
+          <p class="rotulo-selo" hidden><small>Season</small><strong data-folha="framboesa_periodo"></strong></p>
+        </article>
+        <article class="rotulo rotulo-amora">
+          <p class="rotulo-marca"><img src="../imagens/logo.svg" alt="" width="20" height="22">Nuts 4 Berries</p>
+          <img class="rotulo-planta" src="../imagens/pacote-amora.webp" alt="Illustration of a blackberry plant with fruit" loading="lazy">
+          <div class="rotulo-nome">
+            <h3>Blackberries</h3>
+            <p class="rotulo-variedade" hidden><span class="so-leitor">Variety: </span><span data-folha="amora_variedades"></span></p>
+            <p class="rotulo-origem">Patacão, Faro</p>
+          </div>
+          <p class="rotulo-selo" hidden><small>Season</small><strong data-folha="amora_periodo"></strong></p>
+        </article>
+        <article class="rotulo rotulo-amendoa">
+          <p class="rotulo-marca"><img src="../imagens/logo.svg" alt="" width="20" height="22">Nuts 4 Berries</p>
+          <img class="rotulo-planta" src="../imagens/pacote-amendoa.webp" alt="Illustration of an almond branch with blossom and nuts" loading="lazy">
+          <div class="rotulo-nome">
+            <h3>Almonds</h3>
+            <p class="rotulo-variedade">Santa Bárbara de Nexe</p>
+          </div>
+          <p class="rotulo-selo"><strong>Still growing</strong></p>
+        </article>
+      </div>
+      <div class="revenda">
+        <p><strong>Buying to resell?</strong> Tell us how much you need and when, and we’ll reply with what we have available.</p>
+        <a class="botao botao-escuro" href="#contactos" data-motivo="comprar">Ask what’s available</a>
+      </div>
+    </section>
+
+    <section class="trabalho" id="trabalho">
+      <div class="largura trabalho-linha">
+        <div class="trabalho-texto">
+          <h2 id="trabalho-titulo">We’re looking for people for the harvest</h2>
+          <p>None of this happens without our team. We treat the people who work with us well, and good work is recognised and rewarded.</p>
+          <dl class="trabalho-dados">
+            <div hidden><dt>When</dt><dd data-folha="recrutamento_periodo"></dd></div>
+            <div><dt>Where</dt><dd>Patacão, Faro</dd></div>
+            <div><dt>How</dt><dd>Leave your name and phone number. We’ll call you.</dd></div>
+          </dl>
+          <a class="botao botao-claro" id="trabalho-botao" href="#contactos" data-motivo="trabalhar">Apply</a>
+        </div>
+        <img class="trabalho-foto" src="../imagens/amora.jpg" alt="A hand picking a ripe blackberry" loading="lazy">
+      </div>
+    </section>
+    <!-- Galeria: preenchida pelo galeria.js; sem fotos, fica escondida -->
+    <section class="galeria" id="galeria" hidden>
+      <div class="galeria-topo largura"><h2>Around the farm</h2></div>
+    </section>
+  </main>
+
+  <footer class="contactos" id="contactos">
+    <div class="largura contactos-linha">
+      <div class="contactos-texto">
+        <h2>Get in touch</h2>
+        <p>Call us, send a WhatsApp message or leave your details here.</p>
+        <ul>
+          <li><a href="tel:+351916359892">+351 916 359 892</a></li>
+          <li><a href="https://wa.me/351916359892" target="_blank" rel="noopener">WhatsApp</a></li>
+          <!-- POR PREENCHER: <li><a href="mailto:geral@dominio.pt">geral@dominio.pt</a></li> -->
+          <li>Patacão, Faro</li>
+        </ul>
+      </div>
+      <form id="formulario">
+        <fieldset>
+          <legend>What are you looking for?</legend>
+          <label><input type="radio" name="motivo" value="comprar" checked> Buy fruit</label>
+          <label><input type="radio" name="motivo" value="trabalhar"> Harvest work</label>
+        </fieldset>
+        <div class="campos">
+          <label>Name<input type="text" name="nome" autocomplete="name" required></label>
+          <label>Phone<input type="tel" name="telefone" autocomplete="tel" required></label>
+        </div>
+        <label><span id="rotulo-mensagem">Which fruit, and how much? (optional)</span><textarea name="mensagem" rows="3"></textarea></label>
+        <div class="enviar">
+          <button class="botao botao-framboesa" type="submit">Send on WhatsApp</button>
+          <p role="status" id="estado">Opens WhatsApp with your message ready to send.</p>
+        </div>
+      </form>
+    </div>
+    <div class="largura legal">
+      <span>© 2026 Nuts 4 Berries, Lda.</span>
+      <a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">Complaints book (Livro de Reclamações)</a>
+      <!-- POR FAZER: <a href="privacidade.html">Privacy policy</a> -->
+    </div>
+  </footer>
+
+  <script src="../site.js"></script>
+  <script src="../galeria.js"></script>
+  <script src="../historia.js"></script>
+</body>
+</html>

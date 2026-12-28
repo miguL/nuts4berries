@@ -1,0 +1,82 @@
+/* Camada de demonstração Diferent Spots. Provisória: ver LEIA-ME.md */
+:root{--demo-band:#B3204D}
+@font-face{font-family:"Space Grotesk";src:url("fonts/space-grotesk-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url("fonts/space-grotesk-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+.intro-layer,.intro-band{display:none;position:fixed;inset:0;clip-path:polygon(0 0,130% 0,100% 100%,0 100%)}
+.intro .intro-layer,.intro-layer.out{display:grid}
+.intro .intro-band,.intro-band.out{display:block}
+.intro body{overflow:hidden}
+.intro-band{z-index:99;background:var(--demo-band)}
+.intro-layer{z-index:100;place-items:center;padding:32px 28px;background:#1b2a4a;color:#f3f4f6;font-family:"Space Grotesk",system-ui,sans-serif;cursor:pointer;overflow:hidden}
+.intro-layer p{margin:0}
+.intro-box{position:relative;width:min(100%,760px)}
+.intro-tag{display:inline-block;font-weight:700;font-size:.9rem;letter-spacing:.02em;color:#1b2a4a;background:#9be15d;padding:.3em .8em;border-radius:999px}
+.intro-title{font-weight:700;font-size:clamp(2.1rem,6vw,4.2rem);line-height:1.04;letter-spacing:-.035em;margin-top:26px!important;max-width:14ch}
+.intro-note{font-family:system-ui,sans-serif;font-size:1.12rem;color:#b8c2ce;margin-top:22px!important}
+.intro-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-top:clamp(40px,8vh,76px);padding-top:26px;border-top:1px solid rgba(255,255,255,.18)}
+.intro-by{display:flex;align-items:baseline;gap:14px}
+.intro-by .by{font-family:system-ui,sans-serif;font-size:.95rem;color:#b8c2ce}
+.intro-go{font:700 1rem "Space Grotesk",system-ui,sans-serif;color:#1b2a4a;background:#f3f4f6;border:0;border-radius:999px;padding:.8em 1.5em;cursor:pointer;transition:background .2s,transform .2s}
+.intro-go:hover{background:#9be15d;transform:translateY(-2px)}
+.intro-go:focus-visible{outline:3px solid #9be15d;outline-offset:3px}
+.intro-bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:#9be15d;transform:scaleX(0);transform-origin:left}
+.dslogo{font-family:"Space Grotesk",system-ui,sans-serif;font-size:clamp(26px,3.4vw,34px);line-height:1;letter-spacing:-.03em;white-space:nowrap;display:inline-block;color:#f3f4f6}
+.dslogo b{font-weight:700}
+.dslogo .l{font-weight:400}
+.dslogo .i{position:relative;display:inline-block}
+.dslogo .dot{position:absolute;left:50%;top:-.05em;width:.26em;height:.26em;margin-left:-.13em;border-radius:50%;background:#9be15d}
+.dslogo .f{position:relative;display:inline-block;padding-right:.12em}
+.dslogo .ghost{position:absolute;left:.12em;top:0;color:#9be15d;opacity:.55}
+.dslogo .f > span:last-child{position:relative}
+.intro-spots i{position:absolute;width:10px;height:10px;border-radius:50%;background:#9be15d;opacity:.5}
+.intro-spots i:nth-child(1){left:9%;top:16%}
+.intro-spots i:nth-child(2){left:83%;top:12%;width:7px;height:7px}
+.intro-spots i:nth-child(3){left:91%;top:58%}
+.intro-spots i:nth-child(4){left:5%;top:74%;width:7px;height:7px}
+.intro-spots i:nth-child(5){left:68%;top:86%;width:6px;height:6px}
+.intro-spots i:nth-child(6){left:38%;top:7%;width:6px;height:6px}
+/* etiqueta permanente, canto inferior esquerdo */
+.demo-barra{position:fixed;left:20px;bottom:20px;z-index:30;display:flex;flex-wrap:wrap;gap:8px}
+.demo-tag{display:flex;align-items:center;gap:8px;background:#1b2a4a;color:#f3f4f6;text-decoration:none;font:700 .85rem "Space Grotesk",system-ui,sans-serif;padding:9px 15px 9px 12px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.28);transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.demo-tag:hover{transform:translateY(-3px)}
+.demo-tag i{width:9px;height:9px;border-radius:50%;background:#9be15d;flex:none}
+.demo-tag .by{font-weight:400;color:#b8c2ce}
+.demo-versoes{display:flex;padding:4px;background:#1b2a4a;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.28);font:700 .85rem/1.2 "Space Grotesk",system-ui,sans-serif}
+.demo-versoes > *{display:flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;color:#f3f4f6;text-decoration:none}
+.demo-versoes a:hover{background:rgba(255,255,255,.14)}
+.demo-versoes [aria-current]{background:#9be15d;color:#1b2a4a}
+.demo-barra a:focus-visible{outline:3px solid #9be15d;outline-offset:3px}
+.demo-nota{display:block;flex-basis:100%}
+.contactos{padding-bottom:84px}
+.intro-title span{white-space:nowrap}
+.intro .demo-barra{display:none}
+@media (max-width:600px){
+  .demo-barra{left:14px;bottom:14px}
+  .demo-tag .by{display:none}
+  .intro-foot{gap:20px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .intro-layer,.intro-band{transition:clip-path .95s cubic-bezier(.7,0,.2,1)}
+  .intro-band{transition-delay:.13s}
+  .intro-layer.out,.intro-band.out{clip-path:polygon(0 0,0 0,-30% 100%,0 100%)}
+  .intro-box > *,.intro-foot > *{animation:intro-up .9s cubic-bezier(.2,.7,.2,1) both}
+  .intro-tag{animation-delay:.15s}
+  .intro-title{animation-delay:.3s}
+  .intro-note{animation-delay:.5s}
+  .intro-foot{animation-delay:.7s}
+  .intro-foot > *{animation-delay:.85s}
+  @keyframes intro-up{from{opacity:0;transform:translateY(26px)}}
+  .dslogo .dot{animation:intro-dot .7s cubic-bezier(.3,1.8,.5,1) 1.25s both}
+  @keyframes intro-dot{from{transform:scale(0)}}
+  .intro-bar{animation:intro-bar 4.2s linear .4s forwards}
+  @keyframes intro-bar{to{transform:scaleX(1)}}
+  .intro-spots i{animation:intro-spot 3.2s ease-in-out infinite}
+  .intro-spots i:nth-child(2n){animation-delay:.9s}
+  .intro-spots i:nth-child(3n){animation-delay:1.7s}
+  @keyframes intro-spot{0%,100%{box-shadow:0 0 0 0 rgba(155,225,93,.45)}50%{box-shadow:0 0 0 16px rgba(155,225,93,0)}}
+}
+@media (prefers-reduced-motion:reduce){
+  .intro-layer{transition:opacity .4s ease}
+  .intro-layer.out{opacity:0}
+  .intro-band{display:none!important}
+}

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuts 4 Berries: framboesas e amoras do Algarve</title>
+  <meta name="description" content="Exploração familiar de framboesas e amoras no Patacão, em Faro. A mesma terra, há cinco gerações.">
+  <!-- AO PUBLICAR: acrescentar aqui, com o domínio final, os links rel="alternate" hreflang="pt-PT" e "en" (ver LEIA-ME.md) -->
+  <link rel="icon" href="imagens/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="../demonstracao/demonstracao.css">
+</head>
+<body>
+  <script src="../demonstracao/demonstracao.js" data-versao="1"></script>
+
+  <header class="topo">
+    <div class="largura topo-linha">
+      <a class="marca" href="#inicio"><img src="imagens/logo.svg" alt="" width="38" height="42"><span>Nuts 4 Berries<small>Frutos vermelhos · Faro</small></span></a>
+      <a class="idioma" href="en/index.html" lang="en" hreflang="en" aria-label="English version">EN</a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav class="menu" id="menu" aria-label="Principal">
+        <a href="#inicio" aria-current="true">Início</a>
+        <a href="#sobre">Sobre nós</a>
+        <a href="#producao">Produção</a>
+        <a href="#trabalho">Trabalhar connosco</a>
+        <a href="#contactos">Contactos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="abertura largura" id="inicio">
+      <div class="abertura-texto">
+        <p class="abertura-origem">Produtor no Algarve</p>
+        <h1>Framboesas e amoras do Algarve, de quem as <em>cultiva</em>.</h1>
+        <p>Há dez anos que produzimos no Patacão, em Faro. Somos uma empresa familiar e fornecemos a Madre Fruta com fruta fresca durante toda a campanha.</p>
+        <div class="botoes">
+          <a class="botao botao-framboesa" href="#contactos">Fale connosco</a>
+          <a class="botao botao-contorno" href="#trabalho">Trabalhe connosco</a>
+        </div>
+      </div>
+      <div class="abertura-foto">
+        <img src="imagens/estufa.jpg" alt="Corredor da estufa, com framboesas dos dois lados" width="720" height="540">
+        <div class="selo" aria-hidden="true">
+          <svg viewBox="0 0 124 124"><defs><path id="anel" d="M62,62 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#anel" textLength="285" lengthAdjust="spacing">PATACÃO · FARO · ALGARVE · DESDE 2016 ·</textPath></text></svg>
+          <img src="imagens/logo.svg" alt="" width="40" height="44">
+        </div>
+      </div>
+    </section>
+
+    <section class="largura" id="sobre" data-foto-final="imagens/historia-hoje.jpg">
+      <div class="lado-a-lado">
+        <h2>A mesma terra, há cinco gerações</h2>
+        <p>Em Santa Bárbara de Nexe, outras terras da família voltaram a ter vida com um novo amendoal.</p>
+      </div>
+      <ol class="historia">
+        <li>
+          <img src="imagens/historia-horta.webp" alt="Gravura de uma horta com casa caiada ao fundo" loading="lazy">
+          <h3>O sustento da casa</h3>
+          <p>Durante gerações, esta terra no Patacão deu de comer à família.</p>
+        </li>
+        <li>
+          <img src="imagens/historia-laranjal.webp" alt="Gravura de um laranjal carregado de fruta" loading="lazy">
+          <h3>Um laranjal algarvio</h3>
+          <p>Depois encheu-se de laranjeiras, como tantas terras à volta de Faro.</p>
+        </li>
+        <li>
+          <img src="imagens/historia-abandono.webp" alt="Gravura do mesmo terreno com árvores secas e mato alto" loading="lazy">
+          <h3>Ao abandono</h3>
+          <p>O laranjal deixou de ser tratado e o mato tomou conta do terreno.</p>
+        </li>
+        <li>
+          <img src="imagens/historia-estufa.webp" alt="Gravura da estufa atual, com framboesas dos dois lados" loading="lazy">
+          <h3>Framboesas e amoras</h3>
+          <p>Desde 2016 são dois hectares de fruta. Guardámos algumas laranjeiras, para não esquecer.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="producao largura" id="producao">
+      <h2>O que produzimos</h2>
+      <!-- Os campos com data-folha são preenchidos pela folha Google (ver site.js). Sem valor, a linha não aparece. -->
+      <div class="caixa">
+        <article class="rotulo rotulo-framboesa">
+          <p class="rotulo-marca"><img src="imagens/logo.svg" alt="" width="20" height="22">Nuts 4 Berries</p>
+          <img class="rotulo-planta" src="imagens/pacote-framboesa.webp" alt="Ilustração de uma planta de framboesa com frutos" loading="lazy">
+          <div class="rotulo-nome">
+            <h3>Framboesa</h3>
+            <p class="rotulo-variedade" hidden><span class="so-leitor">Variedade: </span><span data-folha="framboesa_variedades"></span></p>
+            <p class="rotulo-origem">Patacão, Faro</p>
+          </div>
+          <p class="rotulo-selo" hidden><small>Campanha</small><strong data-folha="framboesa_periodo"></strong></p>
+        </article>
+        <article class="rotulo rotulo-amora">
+          <p class="rotulo-marca"><img src="imagens/logo.svg" alt="" width="20" height="22">Nuts 4 Berries</p>
+          <img class="rotulo-planta" src="imagens/pacote-amora.webp" alt="Ilustração de uma silva com amoras" loading="lazy">
+          <div class="rotulo-nome">
+            <h3>Amora</h3>
+            <p class="rotulo-variedade" hidden><span class="so-leitor">Variedade: </span><span data-folha="amora_variedades"></span></p>
+            <p class="rotulo-origem">Patacão, Faro</p>
+          </div>
+          <p class="rotulo-selo" hidden><small>Campanha</small><strong data-folha="amora_periodo"></strong></p>
+        </article>
+        <article class="rotulo rotulo-amendoa">
+          <p class="rotulo-marca"><img src="imagens/logo.svg" alt="" width="20" height="22">Nuts 4 Berries</p>
+          <img class="rotulo-planta" src="imagens/pacote-amendoa.webp" alt="Ilustração de um ramo de amendoeira com flores e amêndoas" loading="lazy">
+          <div class="rotulo-nome">
+            <h3>Amêndoa</h3>
+            <p class="rotulo-variedade">Santa Bárbara de Nexe</p>
+          </div>
+          <p class="rotulo-selo"><strong>Ainda a crescer</strong></p>
+        </article>
+      </div>
+      <div class="revenda">
+        <p><strong>Compra para revenda?</strong> Diga-nos que quantidade procura e em que época, e respondemos com o que temos disponível.</p>
+        <a class="botao botao-escuro" href="#contactos" data-motivo="comprar">Pedir disponibilidade</a>
+      </div>
+    </section>
+
+    <section class="trabalho" id="trabalho">
+      <div class="largura trabalho-linha">
+        <div class="trabalho-texto">
+          <h2 id="trabalho-titulo">Procuramos pessoas para a colheita</h2>
+          <p>Nada disto se faz sem a nossa equipa. Tratamos bem quem trabalha connosco, e o bom trabalho é reconhecido e premiado.</p>
+          <dl class="trabalho-dados">
+            <div hidden><dt>Quando</dt><dd data-folha="recrutamento_periodo"></dd></div>
+            <div><dt>Onde</dt><dd>Patacão, Faro</dd></div>
+            <div><dt>Como</dt><dd>Deixe nome e telefone. Nós ligamos.</dd></div>
+          </dl>
+          <a class="botao botao-claro" id="trabalho-botao" href="#contactos" data-motivo="trabalhar">Candidatar-me</a>
+        </div>
+        <img class="trabalho-foto" src="imagens/amora.jpg" alt="Mão a colher uma amora madura" loading="lazy">
+      </div>
+    </section>
+    <!-- Galeria: preenchida pelo galeria.js; sem fotos, fica escondida -->
+    <section class="galeria" id="galeria" hidden>
+      <div class="galeria-topo largura"><h2>Por dentro da exploração</h2></div>
+    </section>
+  </main>
+
+  <footer class="contactos" id="contactos">
+    <div class="largura contactos-linha">
+      <div class="contactos-texto">
+        <h2>Fale connosco</h2>
+        <p>Pode ligar, mandar WhatsApp ou deixar o contacto aqui.</p>
+        <ul>
+          <li><a href="tel:+351916359892">916 359 892</a></li>
+          <li><a href="https://wa.me/351916359892" target="_blank" rel="noopener">WhatsApp</a></li>
+          <!-- POR PREENCHER: <li><a href="mailto:geral@dominio.pt">geral@dominio.pt</a></li> -->
+          <li>Patacão, Faro</li>
+        </ul>
+      </div>
+      <form id="formulario">
+        <fieldset>
+          <legend>O que procura?</legend>
+          <label><input type="radio" name="motivo" value="comprar" checked> Comprar fruta</label>
+          <label><input type="radio" name="motivo" value="trabalhar"> Trabalhar na colheita</label>
+        </fieldset>
+        <div class="campos">
+          <label>Nome<input type="text" name="nome" autocomplete="name" required></label>
+          <label>Telefone<input type="tel" name="telefone" autocomplete="tel" required></label>
+        </div>
+        <label><span id="rotulo-mensagem">Que fruta e que quantidade? (opcional)</span><textarea name="mensagem" rows="3"></textarea></label>
+        <div class="enviar">
+          <button class="botao botao-framboesa" type="submit">Enviar por WhatsApp</button>
+          <p role="status" id="estado">Abre o WhatsApp com a mensagem pronta a enviar.</p>
+        </div>
+      </form>
+    </div>
+    <div class="largura legal">
+      <span>© 2026 Nuts 4 Berries, Lda.</span>
+      <a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">Livro de Reclamações</a>
+      <!-- POR FAZER: <a href="privacidade.html">Política de privacidade</a> -->
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+  <script src="galeria.js"></script>
+  <script src="historia.js"></script>
+</body>
+</html>
