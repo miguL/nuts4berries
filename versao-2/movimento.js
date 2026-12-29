@@ -20,26 +20,11 @@
   });
   todos('.revenda img').forEach((i) => moldura(i, .42));
   todos('.trabalho img').forEach((i) => moldura(i, .6));
-  todos('.camada img').forEach((i) => moldura(i, .4));
 
   // Abertura: a framboesa fica um pouco para trás
   todos('.abertura-fruta').forEach((i) => juntar(i, i.parentElement,
     (r) => entre(-r.top / r.height, 0, 1),
     (v) => { i.style.translate = '0 ' + Math.round(v * 90) + 'px'; }));
-
-  // A mão e as plantas saem da terra
-  const terra = document.querySelector('.superficie');
-  const nascer = (atraso) => (r, h) => {
-    const t = entre((h - r.bottom + r.height * .55) / (h * .55) - atraso, 0, 1);
-    return 1 - (1 - t) * (1 - t);
-  };
-  todos('.mao').forEach((i) => juntar(i, terra, nascer(0), (v) => { i.style.translate = '0 ' + ((1 - v) * 26).toFixed(2) + '%'; }));
-  todos('.plantas img').forEach((i, n) => juntar(i, terra, nascer(.12 + n % 3 * .1),
-    (v) => { i.style.translate = '0 ' + ((1 - v) * 105).toFixed(2) + '%'; }));
-
-  // A raiz cresce à medida que se escava
-  todos('.raiz').forEach((r) => juntar(r, r, (c, h) => entre((h * .78 - c.top) / c.height, 0, 1),
-    (v) => { r.style.clipPath = 'inset(-20px -60% ' + ((1 - v) * 100).toFixed(2) + '% -60%)'; }));
 
   // O ramo de amendoeira balança; as mãos chegam-se à frente
   todos('.amendoal img').forEach((i) => juntar(i, i.parentElement, travessia, (v) => {
@@ -72,6 +57,6 @@
   addEventListener('scroll', pedir, { passive: true });
   addEventListener('resize', refazer);
   addEventListener('load', refazer);
-  todos('.revenda img, .trabalho img, .camada img').forEach((i) => i.addEventListener('load', refazer));
+  todos('.revenda img, .trabalho img').forEach((i) => i.addEventListener('load', refazer));
   quadro();
 })();
