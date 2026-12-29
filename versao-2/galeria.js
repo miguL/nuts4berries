@@ -14,15 +14,17 @@ const GALERIA_CSV = '';
     ? { abrir: 'Open photo: ', foto: 'Photo', fechar: 'Close', antes: 'Previous photo', depois: 'Next photo' }
     : { abrir: 'Abrir foto: ', foto: 'Foto', fechar: 'Fechar', antes: 'Foto anterior', depois: 'Foto seguinte' };
 
-  // Exemplos, só para mostrar como fica. Deixam de ser usados quando GALERIA_CSV tiver um link.
-  const EXEMPLOS = [
-    ['exemplo-estufa.jpg', 'O corredor das framboesas', 'The raspberry aisle'],
-    ['exemplo-equipa.jpg', 'Exemplo: a equipa', 'Example: the team'],
-    ['exemplo-caixas.jpg', 'Prontas para seguir', 'Ready to go'],
-    ['exemplo-retrato.jpg', 'Exemplo: um retrato', 'Example: a portrait'],
-    ['exemplo-framboesa.jpg', 'Ainda verdes, quase no ponto', 'Still green, almost there'],
-    ['exemplo-mesa.jpg', 'Exemplo: a família', 'Example: the family'],
-    ['exemplo-amendoa.jpg', 'Amendoeira em flor', 'Almond tree in bloom']
+  // Fotos da pasta "galeria". Deixam de ser usadas quando GALERIA_CSV tiver um link.
+  const FOTOS = [
+    ['familia.jpg', 'Os mais novos também vêm ver a fruta', 'The youngest come to see the fruit too'],
+    ['baldes.jpg', 'Dois baldes cheios', 'Two full buckets'],
+    ['produtor.jpg', 'Escondido entre as framboesas', 'Hidden among the raspberries'],
+    ['mao.jpg', 'Acabada de colher', 'Just picked'],
+    ['framboesa.jpg', 'Mesmo no ponto', 'Just right'],
+    ['estufa.jpg', 'O corredor das framboesas', 'The raspberry aisle'],
+    ['copo.jpg', 'Da planta para o copo', 'From the plant to the cup'],
+    ['caixas.jpg', 'Prontas para seguir', 'Ready to go'],
+    ['cacho.jpg', 'Umas maduras, outras quase', 'Some ripe, some nearly there']
   ].map(([f, pt, ing]) => ({ url: pasta + f, legenda: en ? ing : pt }));
 
   // Os links de partilha do Google Drive não são imagens; isto transforma-os
@@ -97,8 +99,8 @@ const GALERIA_CSV = '';
       img.src = foto.url;
       const abrir = botao('', '', T.abrir + (foto.legenda || T.foto), () => { ver(fotos.indexOf(foto)); janela.showModal(); });
       abrir.append(img);
-      li.append(abrir);
-      if (foto.legenda) li.append(criar('p', '', foto.legenda));
+      if (foto.legenda) abrir.append(criar('span', 'galeria-legenda', foto.legenda));
+      li.append(abrir, criar('i', 'mola'), criar('i', 'mola'));
       tira.append(li);
     });
 
@@ -108,12 +110,37 @@ const GALERIA_CSV = '';
     seccao.querySelector('.galeria-topo').append(setas);
     seccao.append(tira, janela);
     seccao.hidden = false;
+    // A corda abana quando se passam as fotos
+    let antes = 0, vento = 0, pedido = 0;
+    const abanar = () => {
+      const v = Math.max(-5, Math.min(5, (tira.scrollLeft - antes) * .16));
+      antes = tira.scrollLeft;
+      vento += (v - vento) * .14;
+      tira.style.setProperty('--vento', vento.toFixed(2) + 'deg');
+      pedido = Math.abs(vento) > .02 || v ? requestAnimationFrame(abanar) : 0;
+    };
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      tira.addEventListener('scroll', () => { pedido = pedido || requestAnimationFrame(abanar); }, { passive: true });
+    }
+
+    // Com o rato também se pode arrastar
+    let inicio = null, arrastou = false;
+    tira.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && !e.button) { inicio = [e.clientX, tira.scrollLeft]; arrastou = false; } });
+    addEventListener('pointermove', (e) => {
+      if (!inicio) return;
+      if (Math.abs(e.clientX - inicio[0]) > 5) { arrastou = true; tira.classList.add('a-arrastar'); }
+      if (arrastou) tira.scrollLeft = inicio[1] - (e.clientX - inicio[0]);
+    });
+    addEventListener('pointerup', () => { inicio = null; tira.classList.remove('a-arrastar'); });
+    tira.addEventListener('dragstart', (e) => e.preventDefault());
+    tira.addEventListener('click', (e) => { if (arrastou) { e.preventDefault(); e.stopPropagation(); arrastou = false; } }, true);
+
     const cabeTudo = () => { setas.hidden = tira.scrollWidth <= tira.clientWidth + 2; };
     cabeTudo();
     addEventListener('resize', cabeTudo);
   }
 
-  if (!GALERIA_CSV) mostrar(EXEMPLOS);
+  if (!GALERIA_CSV) mostrar(FOTOS);
   else fetch(GALERIA_CSV)
     .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
     .then((t) => mostrar(lerLista(t)))

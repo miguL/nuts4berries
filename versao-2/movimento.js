@@ -16,21 +16,18 @@
   const moldura = (img, centro) => juntar(img, img, travessia, (v) => {
     const folga = Math.max(0, img.offsetWidth * img.naturalHeight / (img.naturalWidth || 1) - img.offsetHeight);
     const lugar = entre(centro + (v - .5) * .9, 0, 1);
-    img.style.objectPosition = '50% ' + Math.round(-folga * lugar) + 'px';
+    img.style.objectPosition = (img.closest('.continua') ? '30% ' : '50% ') + Math.round(-folga * lugar) + 'px';
   });
   todos('.revenda img').forEach((i) => moldura(i, .42));
   todos('.trabalho img').forEach((i) => moldura(i, .6));
+  todos('.continua img').forEach((i) => moldura(i, .5));
 
   // Abertura: a framboesa fica um pouco para trás
   todos('.abertura-fruta').forEach((i) => juntar(i, i.parentElement,
     (r) => entre(-r.top / r.height, 0, 1),
     (v) => { i.style.translate = '0 ' + Math.round(v * 90) + 'px'; }));
 
-  // O ramo de amendoeira balança; as mãos chegam-se à frente
-  todos('.amendoal img').forEach((i) => juntar(i, i.parentElement, travessia, (v) => {
-    i.style.transformOrigin = '50% 100%';
-    i.style.rotate = ((v - .5) * 7).toFixed(2) + 'deg';
-  }));
+  // As mãos chegam-se à frente
   todos('.maos').forEach((i) => juntar(i, i.parentElement, (r, h) => entre((h - r.top) / r.height, 0, 1),
     (v) => { i.style.translate = '0 ' + Math.round((1 - v) * 60) + 'px'; }));
 
@@ -57,6 +54,6 @@
   addEventListener('scroll', pedir, { passive: true });
   addEventListener('resize', refazer);
   addEventListener('load', refazer);
-  todos('.revenda img, .trabalho img').forEach((i) => i.addEventListener('load', refazer));
+  todos('.revenda img, .trabalho img, .continua img').forEach((i) => i.addEventListener('load', refazer));
   quadro();
 })();
