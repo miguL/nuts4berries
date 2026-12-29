@@ -5,6 +5,7 @@
 .intro-layer,.intro-band{display:none;position:fixed;inset:0;clip-path:polygon(0 0,130% 0,100% 100%,0 100%)}
 .intro .intro-layer,.intro-layer.out{display:grid}
 .intro .intro-band,.intro-band.out{display:block}
+.intro{background:#1b2a4a}
 .intro body{overflow:hidden}
 .intro-band{z-index:99;background:var(--demo-band)}
 .intro-layer{z-index:100;place-items:center;padding:32px 28px;background:#1b2a4a;color:#f3f4f6;font-family:"Space Grotesk",system-ui,sans-serif;cursor:pointer;overflow:hidden}
@@ -79,4 +80,19 @@
   .intro-layer{transition:opacity .4s ease}
   .intro-layer.out{opacity:0}
   .intro-band{display:none!important}
+}
+/* troca de versão: a 1 fica à esquerda e a 2 à direita; a barra da demonstração não se mexe */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .demo-barra{view-transition-name:demo-barra}
+  ::view-transition{background:#1b2a4a}
+  ::view-transition-old(root),::view-transition-new(root){animation:.75s cubic-bezier(.7,0,.2,1) both;mix-blend-mode:normal}
+  html:active-view-transition-type(para-2)::view-transition-old(root){animation-name:demo-sai-esq}
+  html:active-view-transition-type(para-2)::view-transition-new(root){animation-name:demo-entra-dir}
+  html:active-view-transition-type(para-1)::view-transition-old(root){animation-name:demo-sai-dir}
+  html:active-view-transition-type(para-1)::view-transition-new(root){animation-name:demo-entra-esq}
+  @keyframes demo-sai-esq{to{transform:translateX(-100%)}}
+  @keyframes demo-entra-dir{from{transform:translateX(100%)}}
+  @keyframes demo-sai-dir{to{transform:translateX(100%)}}
+  @keyframes demo-entra-esq{from{transform:translateX(-100%)}}
 }

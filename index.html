@@ -4,11 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta http-equiv="refresh" content="0; url=versao-1/index.html">
   <title>Nuts 4 Berries</title>
+  <!-- O azul é o da camada de abertura, para a passagem não se notar -->
+  <style>html { background: #1b2a4a; } html.vista { background: #FBF6F1; } a { color: #f3f4f6; }</style>
+  <script>
+    try { if (sessionStorage.getItem('ds-demo-nuts4berries')) document.documentElement.className = 'vista'; } catch (e) {}
+    location.replace('versao-1/index.html');
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=versao-1/index.html"></noscript>
 </head>
 <body>
-  <p><a href="versao-1/index.html">Versão 1</a></p>
-  <p><a href="versao-2/index.html">Versão 2</a></p>
+  <noscript><p><a href="versao-1/index.html">Nuts 4 Berries</a></p></noscript>
 </body>
 </html>

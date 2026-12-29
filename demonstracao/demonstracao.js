@@ -28,12 +28,36 @@
   robots.content = 'noindex, nofollow';
   document.head.appendChild(robots);
 
+  // Este guião corre no <head>, antes de a página aparecer. O que precisa do <body> espera por ele aqui.
+  var comCorpo = function (fn) {
+    if (document.body) { fn(); return; }
+    var olho = new MutationObserver(function () { if (document.body) { olho.disconnect(); fn(); } });
+    olho.observe(doc, { childList: true });
+  };
+
+  // ---------- Troca de versão: as duas páginas deslizam lado a lado ----------
+  // Só entre versões; ao mudar de língua não há efeito. Os browsers sem este efeito abrem a página normalmente.
+  var versaoDe = function (url) { var m = /versao-(\d)/.exec(url || ''); return m ? m[1] : ''; };
+  addEventListener('pageswap', function (e) {
+    if (!e.viewTransition) return;
+    var para = versaoDe(e.activation && e.activation.entry && e.activation.entry.url);
+    if (!para || para === versao) e.viewTransition.skipTransition();
+  });
+  addEventListener('pagereveal', function (e) {
+    if (!e.viewTransition) return;
+    var nav = window.navigation && navigation.activation;
+    var de = versaoDe(nav && nav.from && nav.from.url);
+    if (!de || de === versao || !e.viewTransition.types) { e.viewTransition.skipTransition(); return; }
+    e.viewTransition.types.add('para-' + versao);
+  });
+
   // ---------- Camada de abertura, uma vez por sessão ----------
   var vista = false;
   try { vista = !!sessionStorage.getItem(CHAVE); } catch (e) {}
   if (!vista) {
     doc.classList.add('intro');
-    guiao.insertAdjacentHTML('afterend',
+    comCorpo(function () {
+    document.body.insertAdjacentHTML('afterbegin',
       '<div class="intro-layer" role="dialog" aria-modal="true" aria-label="' + T.camada + '">'
       + '<div class="intro-spots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>'
       + '<div class="intro-box"><p class="intro-tag">' + T.etiqueta + '</p><p class="intro-title">' + T.titulo + '</p><p class="intro-note">' + T.nota + '</p>'
@@ -59,10 +83,11 @@
     document.addEventListener('keydown', tecla);
     camada.querySelector('.intro-go').focus({ preventScroll: true });
     setTimeout(sair, 4700);
+    });
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
-    // ---------- Etiqueta e troca de versões ----------
+  // ---------- Etiqueta e troca de versões ----------
+  comCorpo(function () {
     var outra = versao === '1' ? '2' : '1';
     var destino = base + 'versao-' + outra + (en ? '/en' : '') + '/index.html';
     var barra = document.createElement('div');
@@ -74,19 +99,13 @@
       + '<nav class="demo-versoes" aria-label="' + T.versoes + '">' + item('1') + item('2') + '</nav>';
     document.body.appendChild(barra);
 
-    // Abre a outra versão na secção que está agora no ecrã
-    var pares = [['inicio', 'inicio'], ['sobre', 'terra'], ['producao', 'fruta'], ['trabalho', 'trabalho'], ['galeria', 'galeria'], ['contactos', 'contactos']];
-    barra.querySelector('.demo-versoes a').addEventListener('click', function () {
-      var alvo = 'inicio', topo = -Infinity;
-      pares.forEach(function (p) {
-        var s = document.getElementById(versao === '1' ? p[0] : p[1]);
-        if (!s || s.hidden) return;
-        var y = s.getBoundingClientRect().top;
-        if (y <= innerHeight / 2 && y > topo) { topo = y; alvo = versao === '1' ? p[1] : p[0]; }
-      });
-      this.href = destino + (alvo === 'inicio' ? '' : '#' + alvo);
+    // Deixa já pronta a primeira imagem da outra versão, para a troca não mostrar um espaço vazio
+    addEventListener('load', function () {
+      new Image().src = base + 'versao-' + outra + '/imagens/' + (outra === '1' ? 'estufa.jpg' : 'framboesa-esmagada.webp');
     });
+  });
 
+  document.addEventListener('DOMContentLoaded', function () {
     // ---------- Nota no rodapé e formulário desligado ----------
     var nota = document.createElement('span');
     nota.className = 'demo-nota';
