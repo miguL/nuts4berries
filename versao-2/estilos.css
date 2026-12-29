@@ -87,24 +87,33 @@ html:lang(en) .numero { font-size: clamp(38px, 4.3vw, 68px); }
 .camada-abandono::before { -webkit-mask-position: 720px 0; mask-position: 720px 0; }
 .camada-estufa { --cor: #A57BB2; z-index: 1; }
 .camada-estufa::before { -webkit-mask-position: 140px 0; mask-position: 140px 0; }
-.raizes { position: absolute; z-index: 5; left: 0; bottom: 0; width: 100%; height: var(--chao, 48%); max-width: none; pointer-events: none; }
-.raizes path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; stroke: var(--papel); }
-.raizes .r0 { stroke-width: 10px; } .raizes .r1 { stroke-width: 6.5px; } .raizes .r2 { stroke-width: 4px; } .raizes .r3 { stroke-width: 2px; }
-.raizes .s0, .raizes .s1, .raizes .s2, .raizes .s3 { stroke: var(--tinta); }
-.raizes .s0 { stroke-width: 16px; } .raizes .s1 { stroke-width: 12px; } .raizes .s2 { stroke-width: 9px; } .raizes .s3 { stroke-width: 5px; }
 .rebentos { position: absolute; z-index: 0; left: 0; right: 0; bottom: calc(var(--chao, 48%) - 12px); display: flex; align-items: end; justify-content: space-between; padding-inline: 3vw; }
 .rebentos img { width: auto; height: 21svh; }
 .rebentos img:nth-child(2) { height: 16svh; }
 .rebentos img:nth-child(3) { height: 23svh; }
 .rebentos img:nth-child(4) { height: 18svh; }
 .rebentos .mao { height: 45svh; margin-inline: -3vw; }
-.animada { height: 480svh; }
+.animada { height: 530svh; }
 .animada .palco { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .animada .solo { position: absolute; inset: 0; height: auto; }
 .animada .passos { position: relative; z-index: 1; display: block; padding: 0; }
-.animada .passos li { position: absolute; top: clamp(26px, 6svh, 64px); left: var(--margem); right: var(--margem); opacity: 0; transition: opacity .3s; }
-.animada .passos .ativo { opacity: 1; }
+.animada .passos li { position: absolute; top: clamp(26px, 6svh, 64px); left: var(--margem); right: var(--margem); opacity: 0; transition: opacity .18s; }
+.animada .passos .ativo { opacity: 1; transition: opacity .35s .2s; }
 .animada .passos h2, .animada .passos h3 { max-width: 13em; }
+@media (min-width: 861px) {
+  .animada .solo { left: 42%; }
+  .animada .passos { width: 42%; height: 100%; }
+  .animada .passos li { top: 50%; right: 40px; transform: translateY(-54%); }
+  .animada .passos h2 { font-size: clamp(46px, 5.2vw, 96px); }
+  .animada .passos p { margin-top: 24px; max-width: 34ch; font-size: 22px; line-height: 1.45; }
+  .animada .camada img { width: max(100%, 92svh); }
+  .animada .rebentos { padding-inline: 2vw; }
+  .animada .rebentos img { height: min(21svh, 11vw); }
+  .animada .rebentos img:nth-child(2) { height: min(16svh, 8.4vw); }
+  .animada .rebentos img:nth-child(3) { height: min(23svh, 12vw); }
+  .animada .rebentos img:nth-child(4) { display: none; }
+  .animada .rebentos .mao { height: min(41svh, 22vw); margin-inline: -2vw -1vw; }
+}
 @media (max-width: 860px) {
   .passos h2 { font-size: clamp(38px, 11vw, 60px); }
   .passos h3 { font-size: clamp(32px, 9.4vw, 52px); }
@@ -115,10 +124,6 @@ html:lang(en) .numero { font-size: clamp(38px, 4.3vw, 68px); }
   .rebentos img:nth-child(3) { height: 16svh; }
   .rebentos img:nth-child(2), .rebentos img:nth-child(4), .rebentos img:nth-child(6) { display: none; }
   .rebentos .mao { height: 23svh; margin: 0; }
-  .raizes .r0 { stroke-width: 7px; } .raizes .s0 { stroke-width: 11px; }
-  .raizes .r1 { stroke-width: 5px; } .raizes .s1 { stroke-width: 9px; }
-  .raizes .r2 { stroke-width: 3px; } .raizes .s2 { stroke-width: 6px; }
-  .raizes .r3 { stroke-width: 1.5px; } .raizes .s3 { stroke-width: 3.5px; }
 }
 
 /* Amendoal */
